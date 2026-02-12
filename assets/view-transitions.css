@@ -1,0 +1,72 @@
+/* ============================================
+   Native View Transitions (CSS-only, no JS)
+   Works in Chrome/Edge 126+, Safari 18+
+   ============================================ */
+
+@view-transition {
+  navigation: auto;
+}
+
+/* Default page cross-fade */
+::view-transition-old(root) {
+  animation: vt-fade-out 0.2s ease-in;
+}
+::view-transition-new(root) {
+  animation: vt-fade-in 0.25s ease-out;
+}
+
+@keyframes vt-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---- Reusable transition classes ---- */
+
+/* Morph product images between pages */
+.vt-product-image {
+  view-transition-name: product-image;
+}
+::view-transition-old(product-image) {
+  animation: vt-scale-out 0.3s ease-in;
+}
+::view-transition-new(product-image) {
+  animation: vt-scale-in 0.3s ease-out;
+}
+
+@keyframes vt-scale-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.95); }
+}
+@keyframes vt-scale-in {
+  from { opacity: 0; transform: scale(1.05); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Morph product titles between pages */
+.vt-product-title {
+  view-transition-name: product-title;
+}
+
+/* Slide transitions for cards/sections */
+.vt-slide {
+  view-transition-class: vt-slide;
+}
+::view-transition-old(.vt-slide) {
+  animation: vt-slide-out 0.25s ease-in;
+}
+::view-transition-new(.vt-slide) {
+  animation: vt-slide-in 0.3s ease-out;
+}
+
+@keyframes vt-slide-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes vt-slide-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

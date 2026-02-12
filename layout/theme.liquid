@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
   <head>
+    <meta name="view-transition" content="same-origin">
+
+    {{ 'tailwind.css' | asset_url | stylesheet_tag }}
+    {{ 'view-transitions.css' | asset_url | stylesheet_tag }}
+
     {% # Inlined CSS Variables %}
     {% render 'css-variables' %}
 
